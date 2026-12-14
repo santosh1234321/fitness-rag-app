@@ -2,38 +2,64 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>FitGuide AI</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FitGuide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <header class="header">
-      <div class="eyebrow">AI-Powered</div>
-      <h1 class="title">FIT<span>GUIDE</span></h1>
-      <p class="subtitle">Your personal fitness expert. Ask anything about muscle groups, exercises, nutrition, and training.</p>
+  <aside class="panel library" id="library">
+    <div class="brand">FIT<span>GUIDE</span></div>
+    <p class="tagline">Answers from your own training documents, with the evidence.</p>
+    <button class="ghost" id="newChat">+ New chat</button>
+
+    <h2>Knowledge base</h2>
+    <ul id="documents"></ul>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".txt,.md" hidden />
+      <strong>Add a document</strong>
+      <span>.txt or .md, or drop it here</span>
+    </label>
+    <p class="status-line" id="uploadStatus" role="status"></p>
+
+    <h2>Engine</h2>
+    <dl id="engine"></dl>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="ghost toggle" data-panel="library">Library</button>
+      <span id="mode" class="pill">Connecting...</span>
+      <button class="ghost toggle" data-panel="evidence">Evidence</button>
     </header>
 
-    <div class="input-card">
-      <div class="input-label">Your Question</div>
-      <div class="input-row">
-        <input type="text" id="question" placeholder="e.g. How do I build bigger arms?" />
-        <button id="askBtn">Ask →</button>
-      </div>
-      <div class="chips">
-        <div class="chip" data-q="Where are quadriceps located?">Quad anatomy</div>
-        <div class="chip" data-q="Best exercises for core strength?">Core strength</div>
-        <div class="chip" data-q="How to improve flexibility?">Flexibility</div>
-        <div class="chip" data-q="What is progressive overload?">Progressive overload</div>
-        <div class="chip" data-q="How much protein do I need daily?">Protein intake</div>
+    <div class="conversation" id="conversation">
+      <div class="welcome" id="welcome">
+        <h1>What are you training for?</h1>
+        <p>Ask about exercises, nutrition, recovery or training splits. If your documents don't cover it, FitGuide says so.</p>
+        <div class="suggestions">
+          <button data-q="How can I keep getting stronger once the same weight feels easy?"><b>Progress</b>The same weight feels easy now</button>
+          <button data-q="Can vegans build muscle?"><b>Nutrition</b>Can vegans build muscle?</button>
+          <button data-q="My muscles ache, when does my body actually rebuild them?"><b>Recovery</b>When do muscles rebuild?</button>
+          <button data-q="I can only train three days a week, how should I organise it?"><b>Planning</b>Three training days a week</button>
+        </div>
       </div>
     </div>
 
-    <div id="output-section" class="output-section hidden"></div>
+    <form class="composer" id="composer">
+      <input type="text" id="question" maxlength="300" autocomplete="off" aria-label="Your question" placeholder="Ask about your training..." />
+      <button type="submit" id="askBtn">Ask</button>
+    </form>
+    <p class="disclaimer">General information, not medical advice.</p>
+  </main>
 
-    <div class="footer">Powered by Gemini · Built with RAG · Your fitness data stays local</div>
-  </div>
+  <aside class="panel evidence" id="evidence">
+    <h2>How this answer was found</h2>
+    <div id="trace" class="trace"><p class="muted">Ask a question to see the search.</p></div>
+    <h2>Evidence</h2>
+    <div id="sources"></div>
+  </aside>
+
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,201 @@
+{
+  "inScope": [
+    [
+      "How much protein do I need daily?",
+      [
+        "2.1"
+      ]
+    ],
+    [
+      "Which foods are good protein sources for vegetarians?",
+      [
+        "2.3"
+      ]
+    ],
+    [
+      "Why is leucine important?",
+      [
+        "2.1",
+        "8"
+      ]
+    ],
+    [
+      "How many extra calories should I eat to gain muscle?",
+      [
+        "2.2"
+      ]
+    ],
+    [
+      "How many hours should I sleep?",
+      [
+        "3.2"
+      ]
+    ],
+    [
+      "How many rest days should I take?",
+      [
+        "3.3"
+      ]
+    ],
+    [
+      "What is progressive overload?",
+      [
+        "6.1"
+      ]
+    ],
+    [
+      "What muscles do squats work?",
+      [
+        "1.2",
+        "1.4"
+      ]
+    ],
+    [
+      "Where are the quadriceps located?",
+      [
+        "1.4"
+      ]
+    ],
+    [
+      "How do I do a plank?",
+      [
+        "1.3"
+      ]
+    ],
+    [
+      "Why should I warm up before lifting?",
+      [
+        "5.1"
+      ]
+    ],
+    [
+      "Is creatine safe?",
+      [
+        "8"
+      ]
+    ],
+    [
+      "What is a push pull legs split?",
+      [
+        "6.2"
+      ]
+    ],
+    [
+      "How do I track my workouts?",
+      [
+        "9.1"
+      ]
+    ],
+    [
+      "What is the mind muscle connection?",
+      [
+        "7.2"
+      ]
+    ],
+    [
+      "Should I learn technique before adding weight?",
+      [
+        "7.1"
+      ]
+    ],
+    [
+      "How do I stay disciplined when motivation is low?",
+      [
+        "10.1"
+      ]
+    ],
+    [
+      "What exercises can I do at home without equipment?",
+      [
+        "1.3"
+      ]
+    ],
+    [
+      "How long until I see results?",
+      [
+        "9.2"
+      ]
+    ],
+    [
+      "Does stress affect recovery?",
+      [
+        "10.2",
+        "3.1"
+      ]
+    ]
+  ],
+  "offTopic": [
+    "Who won the football world cup?",
+    "What is the capital of France?",
+    "How do I fix a flat car tyre?",
+    "Write me a poem about the ocean",
+    "What is the price of bitcoin today?",
+    "How do I reset my email password?",
+    "How do I learn guitar?",
+    "What is a good recipe for chocolate cake?"
+  ],
+  "paraphrased": [
+    [
+      "My muscles ache, when does my body actually rebuild them?",
+      [
+        "3.1"
+      ]
+    ],
+    [
+      "Is it bad to stay up late if I am lifting?",
+      [
+        "3.2"
+      ]
+    ],
+    [
+      "I only have a floor and no weights, where do I start?",
+      [
+        "1.3"
+      ]
+    ],
+    [
+      "Which pill or powder is worth buying?",
+      [
+        "8"
+      ]
+    ],
+    [
+      "How can I keep getting stronger once the same weight feels easy?",
+      [
+        "6.1"
+      ]
+    ],
+    [
+      "What should I do before touching the barbell?",
+      [
+        "5.1",
+        "7.1"
+      ]
+    ],
+    [
+      "Should I be writing down what I lift?",
+      [
+        "9.1"
+      ]
+    ],
+    [
+      "I feel like quitting, how do I keep going?",
+      [
+        "10.1",
+        "10.3"
+      ]
+    ],
+    [
+      "I can only train three days a week, how should I organise it?",
+      [
+        "6.2"
+      ]
+    ],
+    [
+      "Can vegans build muscle?",
+      [
+        "2.3"
+      ]
+    ]
+  ]
+}

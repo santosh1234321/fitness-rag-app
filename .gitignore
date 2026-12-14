@@ -1,0 +1,6 @@
+node_modules/
+# Private: your API key
+.env
+# Built locally
+.models/
+.vectordb/

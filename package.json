@@ -1,0 +1,19 @@
+{
+  "name": "fitness-rag-app",
+  "version": "2.0.0",
+  "description": "Fitness questions answered from a training manual, with the evidence shown",
+  "private": true,
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/app.test.js",
+    "eval": "node eval/run.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@lancedb/lancedb": "^0.42.1",
+    "express": "^5.1.0"
+  }
+}

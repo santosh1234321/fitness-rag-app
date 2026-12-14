@@ -1,68 +1,84 @@
-# FitGuide AI — RAG-Powered Fitness Assistant
+# FitGuide: a fitness assistant that shows its evidence
 
-A full-stack AI fitness assistant that answers questions about workouts, nutrition, and recovery using a custom RAG (Retrieval-Augmented Generation) pipeline.
+Ask a training, nutrition or recovery question. FitGuide searches your documents by **meaning** and by **keywords**, shows the passages it used, and can have Gemini write a cited answer from them. If your documents don't cover the question, it says so instead of guessing.
 
-## What is RAG?
-Instead of relying purely on an AI model's training data, RAG retrieves relevant chunks from your own document (the fitness manual) and injects them into the prompt. This means answers are grounded in your specific knowledge base, not generic AI responses.
-
-## Tech Stack
-- **Frontend** — HTML, CSS, Vanilla JS
-- **Backend** — Node.js, Express
-- **AI** — Gemini 2.5 Flash (Google Generative AI)
-- **Retrieval** — Custom keyword-based RAG pipeline
-
-## Project Structure
-```
-fitness-rag-app/
-├── client/
-│   ├── index.html       # UI
-│   ├── style.css        # Styling
-│   └── script.js        # Frontend logic
-├── server/
-│   ├── server.js        # Express server + Gemini API
-│   ├── rag.js           # Retrieval logic
-│   └── data-loader.js   # Loads and chunks the fitness manual
-├── data/
-│   └── fitness.txt      # Fitness knowledge base
-└── package.json
-```
-
-## Getting Started
-
-### 1. Clone the repo
-```bash
-git clone https://github.com/santosh1234321/fitness-rag-app.git
-cd fitness-rag-app
-```
-
-### 2. Install dependencies
-```bash
-npm install
-```
-
-### 3. Add your Gemini API key
-Open `server/server.js` and replace:
-```js
-const API_KEY = "YOUR_GEMINI_API_KEY";
-```
-Get a free key at [aistudio.google.com](https://aistudio.google.com)
-
-### 4. Run the server
-```bash
-node server/server.js
-```
-
-### 5. Open the app
-Open `client/index.html` in your browser.
-
-## How It Works
-1. The fitness manual is loaded and split into chunks
-2. When a question is asked, the RAG pipeline scores each chunk by keyword relevance
-3. The top 5 most relevant chunks are injected into the Gemini prompt as context
-4. Gemini answers based on that context, not generic training data
+![An answer with its evidence](images/answer.jpg)
 
 ## Features
-- Ask anything about muscle groups, exercises, nutrition, recovery
-- Quick-topic chips for fast access to common questions
-- Animated loading state
-- Clean dark UI with responsive design
+
+- **Retrieval-augmented generation:** answers are written only from retrieved passages, with `[1]`-style citations, streamed as they are written.
+- **Local embeddings and a vector database:** `all-MiniLM-L6-v2` runs on your computer and vectors are stored in LanceDB.
+- **Hybrid ranking:** meaning search and BM25 keyword search, combined with reciprocal rank fusion.
+- **Add your own documents:** drop in a `.txt` or `.md` file and it is searchable at once.
+- **Follow-up questions:** "how many of those?" is rewritten into a full question before searching.
+- **Nothing hidden:** every answer shows the search steps, similarity scores and source text.
+- **Works without an API key:** it quotes the most relevant sentences.
+
+| Start | Off-topic question | On a phone |
+|---|---|---|
+| ![Start screen](images/home.jpg) | ![Refusal](images/not_covered.jpg) | ![Mobile view](images/mobile.jpg) |
+
+## How it works
+
+```
+documents -> passages -> embeddings -> LanceDB
+                                          |
+question  -> (rewrite if follow-up) -> embedding -> meaning search  \
+                                  -> words     -> keyword search   -> combine -> relevant enough?
+                                                                                  | yes      | no
+                                                                        Gemini or quotes   "not covered"
+```
+
+## Measured search quality
+
+Share of questions where the right manual section is in the top 3 results (`npm run eval`):
+
+| Method | Direct questions | Reworded questions | Off-topic refused |
+|---|---|---|---|
+| First version (substring match) | 6/20 | 3/10 | 0/8 |
+| Keywords only (BM25) | 20/20 | 4/10 | 8/8 |
+| **Embeddings + BM25** | **20/20** | **9/10** | **8/8** |
+
+The questions are a small hand-written set and some settings were adjusted while looking at the direct ones, so treat these numbers as a comparison between methods, not as general accuracy.
+
+## Run it
+
+Needs Node.js 20.12 or newer.
+
+```bash
+npm install
+npm start
+```
+
+Open http://localhost:3000. The first start downloads the embedding model (about 23 MB).
+
+For written answers, copy `.env.example` to `.env` and add a free key from [Google AI Studio](https://aistudio.google.com). `.env` is ignored by Git. With a key, your question and the retrieved passages are sent to Google.
+
+```bash
+npm test
+```
+
+## Project structure
+
+| Path | Purpose |
+|---|---|
+| `server/data-loader.js` | Splits documents into passages |
+| `server/embeddings.js` | Turns text into vectors |
+| `server/store.js` | LanceDB vector database |
+| `server/rag.js` | BM25 keyword search |
+| `server/knowledge.js` | Combines both searches, decides if a question is covered |
+| `server/llm.js` | Gemini prompt, streaming and follow-up rewriting |
+| `server/server.js` | Express routes |
+| `client/` | Web interface |
+| `data/fitness.txt` | The built-in training manual |
+| `eval/`, `tests/` | Search comparison and automated tests |
+
+## Limitations
+
+- Questions close to fitness but missing from the manual, such as treating a torn ligament, can still return passages. With a key the model is told to say when the sources don't answer.
+- The manual is short, so many topics are not covered.
+- Only `.txt` and `.md` files can be added.
+- Built to run on your own computer: there are no user accounts.
+- General information, not medical advice.
+
+**Built with:** Node.js, Express, Transformers.js, LanceDB, Gemini API, HTML, CSS and JavaScript.
